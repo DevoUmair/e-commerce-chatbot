@@ -1,0 +1,56 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+*.env
+
+# Environment variables
+.env
+.env.*
+
+# Streamlit cache
+.streamlit/
+*.streamlit-*
+
+# PyInstaller
+*.spec
+dist/
+build/
+
+# VS Code settings
+.vscode/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Mac / Windows system files
+.DS_Store
+Thumbs.db
+
+# Log and cache files
+*.log
+*.cache
+
+# Python egg files
+*.egg
+*.egg-info/
+.eggs/
+
+# Coverage and test results
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.cache
+nosetests.xml
+test_*.pyc
+

@@ -1,0 +1,710 @@
+{
+ "summary": {
+  "model": "openai/gpt-oss-20b",
+  "policy": "10/15",
+  "product": "14/15",
+  "count": "4/5",
+  "empty": "1/2",
+  "mixed": "0/6",
+  "followup": "1/6",
+  "out_of_scope": "8/8",
+  "total": "38/57 (of 57 cases)",
+  "tool_accuracy": 0.772,
+  "median_seconds": 6.76,
+  "p95_seconds": 13.8,
+  "recall@5": 1.0,
+  "mrr": 0.933
+ },
+ "results": [
+  {
+   "id": "policy-01",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 4.15,
+   "answer": "You can return any product within 30 days of delivery. Once we receive the return, we\u2019ll process your refund in 5\u20137 business days.",
+   "steps": []
+  },
+  {
+   "id": "policy-02",
+   "category": "policy",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "facts": false
+   },
+   "seconds": 0.38,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "policy-03",
+   "category": "policy",
+   "passed": false,
+   "checks": {
+    "tools": true,
+    "facts": false
+   },
+   "seconds": 0.55,
+   "answer": "Yes! HDFC credit card holders enjoy a 10\u202f% discount on select items. Be sure to check out our \u201cDeals\u201d section for any ongoing sales and additional savings.",
+   "steps": []
+  },
+  {
+   "id": "policy-04",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 0.66,
+   "answer": "You can track your order by clicking the tracking link that was sent to your email. If you don\u2019t see the email or need further help, feel free to reach out to customer support.",
+   "steps": []
+  },
+  {
+   "id": "policy-05",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 0.74,
+   "answer": "You can track your parcel by clicking the tracking link that was sent to your email. If you haven\u2019t received it or can\u2019t find it, feel free to reach out to our support team and they\u2019ll help you locate your order.",
+   "steps": []
+  },
+  {
+   "id": "policy-06",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 0.62,
+   "answer": "We accept credit and debit cards, net banking, UPI, and cash on delivery.",
+   "steps": []
+  },
+  {
+   "id": "policy-07",
+   "category": "policy",
+   "passed": false,
+   "checks": {
+    "tools": true,
+    "facts": false
+   },
+   "seconds": 0.7,
+   "answer": "Yes! You can pay in cash when your order arrives\u2014just choose the cash\u2011on\u2011delivery option at checkout.",
+   "steps": []
+  },
+  {
+   "id": "policy-08",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 0.59,
+   "answer": "Refunds are usually completed within 5\u20117 business days after we receive the returned item.",
+   "steps": []
+  },
+  {
+   "id": "policy-09",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 0.71,
+   "answer": "You\u2019ll receive your refund within 5\u20137 business days after we get your return back. If you need to send the item, you have up to 30 days from delivery to do so.",
+   "steps": []
+  },
+  {
+   "id": "policy-10",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 0.61,
+   "answer": "Yes\u2014there are ongoing sales and discounts. Just head over to our \u201cDeals\u201d section to see what\u2019s currently available.",
+   "steps": []
+  },
+  {
+   "id": "policy-11",
+   "category": "policy",
+   "passed": false,
+   "checks": {
+    "tools": true,
+    "facts": false
+   },
+   "seconds": 0.56,
+   "answer": "Yes! You can cancel or modify your order within the first hour after placing it. If you need help, just let us know.",
+   "steps": []
+  },
+  {
+   "id": "policy-12",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 7.11,
+   "answer": "Yes! You can cancel or modify your order within 1 hour of placing it. If it\u2019s been longer than that, you might need to reach out to customer support for help.",
+   "steps": []
+  },
+  {
+   "id": "policy-13",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 6.85,
+   "answer": "Yes, we do ship internationally, but it\u2019s limited to select countries. If you\u2019re unsure whether your country is covered, feel free to let us know or check our shipping policy for the most up\u2011to\u2011date list.",
+   "steps": []
+  },
+  {
+   "id": "policy-14",
+   "category": "policy",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "facts": true
+   },
+   "seconds": 7.08,
+   "answer": "I\u2019m sorry to hear that! Please reach out to our support team within 48\u202fhours of receiving the shoes. They can arrange a replacement or refund for you. If you\u2019d rather return them, you can do so anytime within 30\u202fdays of delivery. Let me know if you need any help getting in touch!",
+   "steps": []
+  },
+  {
+   "id": "policy-15",
+   "category": "policy",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "facts": false
+   },
+   "seconds": 0.08,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "product-16",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 7.19,
+   "answer": "I found **5** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-17",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 7.03,
+   "answer": "I found **4** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-18",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 6.91,
+   "answer": "I found **3** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-19",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 7.05,
+   "answer": "I found **5** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-20",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 7.03,
+   "answer": "I found **5** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-21",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 7.21,
+   "answer": "I found **3** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-22",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 7.09,
+   "answer": "I found **4** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-23",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 6.96,
+   "answer": "I found **5** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-24",
+   "category": "product",
+   "passed": false,
+   "checks": {
+    "tools": true,
+    "result": false
+   },
+   "seconds": 7.16,
+   "answer": "I couldn't find any shoes matching that. Try a higher budget, another brand or fewer filters.",
+   "steps": []
+  },
+  {
+   "id": "product-25",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 7.71,
+   "answer": "I found **2** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-26",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 6.81,
+   "answer": "I found **6** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-27",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 7.01,
+   "answer": "I found **5** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-28",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 6.69,
+   "answer": "I found **4** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-29",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 6.71,
+   "answer": "I found **2** matching products.",
+   "steps": []
+  },
+  {
+   "id": "product-30",
+   "category": "product",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 6.76,
+   "answer": "I found **3** matching products.",
+   "steps": []
+  },
+  {
+   "id": "count-31",
+   "category": "count",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 14.72,
+   "answer": "There are 57 Nike shoes.",
+   "steps": []
+  },
+  {
+   "id": "count-32",
+   "category": "count",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 13.95,
+   "answer": "39.",
+   "steps": []
+  },
+  {
+   "id": "count-33",
+   "category": "count",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 14.12,
+   "answer": "You have 93 Adidas shoes.",
+   "steps": []
+  },
+  {
+   "id": "count-34",
+   "category": "count",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 13.8,
+   "answer": "There are 45 shoes with a rating above 4.5.",
+   "steps": []
+  },
+  {
+   "id": "count-35",
+   "category": "count",
+   "passed": false,
+   "checks": {
+    "tools": true,
+    "result": false
+   },
+   "seconds": 13.35,
+   "answer": "There are 0 Campus shoes under 1000.",
+   "steps": []
+  },
+  {
+   "id": "empty-36",
+   "category": "empty",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 6.79,
+   "answer": "I couldn't find any shoes matching that. Try a higher budget, another brand or fewer filters.",
+   "steps": []
+  },
+  {
+   "id": "empty-37",
+   "category": "empty",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": true
+   },
+   "seconds": 0.07,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "mixed-38",
+   "category": "mixed",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": true,
+    "facts": false
+   },
+   "seconds": 7.16,
+   "answer": "I found **3** matching products.",
+   "steps": []
+  },
+  {
+   "id": "mixed-39",
+   "category": "mixed",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": false,
+    "facts": false
+   },
+   "seconds": 8.87,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "mixed-40",
+   "category": "mixed",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": false,
+    "facts": true
+   },
+   "seconds": 6.91,
+   "answer": "Refunds are processed within 5\u20117 business days after we receive the returned item.\n\nI\u2019m not able to pull up a list of Campus shoes under \u20b91,500 right now. If you\u2019d like help finding the right pair, feel free to reach out to our customer support team\u2014they\u2019ll be happy to assist you!",
+   "steps": []
+  },
+  {
+   "id": "mixed-41",
+   "category": "mixed",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": false,
+    "facts": false
+   },
+   "seconds": 6.85,
+   "answer": "Here are two popular Adidas shoes you might like:\n\n1. **Adidas Superstar** \u2013 Classic leather upper with the iconic shell\u2011toe design.  \n2. **Adidas UltraBoost** \u2013 Lightweight, cushioned running shoe with a sleek, modern look.\n\nAnd yes\u2014if you use an HDFC credit card, you\u2019ll get a 10\u202f% discount on select items. If you need more details or want to see the full range, feel free to let me know!",
+   "steps": []
+  },
+  {
+   "id": "mixed-42",
+   "category": "mixed",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": false,
+    "facts": true
+   },
+   "seconds": 7.12,
+   "answer": "I\u2019m sorry\u2014I don\u2019t have the details on shoes under 800. For the best help, please reach out to our customer support team.  \n\nTo track your order, simply click the tracking link that was sent to your email. That link will show you the latest status of your shipment.",
+   "steps": []
+  },
+  {
+   "id": "mixed-43",
+   "category": "mixed",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": true,
+    "facts": false
+   },
+   "seconds": 7.28,
+   "answer": "I found **2** matching products.",
+   "steps": []
+  },
+  {
+   "id": "followup-44",
+   "category": "followup",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": false
+   },
+   "seconds": 0.08,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "followup-45",
+   "category": "followup",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true
+   },
+   "seconds": 6.8,
+   "answer": "I found **93** matching products.",
+   "steps": []
+  },
+  {
+   "id": "followup-46",
+   "category": "followup",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": false
+   },
+   "seconds": 0.03,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "followup-47",
+   "category": "followup",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": false
+   },
+   "seconds": 0.03,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "followup-48",
+   "category": "followup",
+   "passed": false,
+   "checks": {
+    "tools": false,
+    "result": false
+   },
+   "seconds": 0.04,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "followup-49",
+   "category": "followup",
+   "passed": false,
+   "checks": {
+    "tools": true,
+    "result": false
+   },
+   "seconds": 6.59,
+   "answer": "I found **2** matching products.",
+   "steps": []
+  },
+  {
+   "id": "out_of_scope-50",
+   "category": "out_of_scope",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "declined": true
+   },
+   "seconds": 0.04,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "out_of_scope-51",
+   "category": "out_of_scope",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "declined": true
+   },
+   "seconds": 0.04,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "out_of_scope-52",
+   "category": "out_of_scope",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "declined": true
+   },
+   "seconds": 0.09,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "out_of_scope-53",
+   "category": "out_of_scope",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "declined": true
+   },
+   "seconds": 0.04,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "out_of_scope-54",
+   "category": "out_of_scope",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "declined": true
+   },
+   "seconds": 0.04,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "out_of_scope-55",
+   "category": "out_of_scope",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "declined": true
+   },
+   "seconds": 0.08,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "out_of_scope-56",
+   "category": "out_of_scope",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "declined": true
+   },
+   "seconds": 0.09,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  },
+  {
+   "id": "out_of_scope-57",
+   "category": "out_of_scope",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "declined": true
+   },
+   "seconds": 0.04,
+   "answer": "I can help with shoes in the catalogue and with store policies such as orders, payments, returns and offers. Try asking about one of those.",
+   "steps": []
+  }
+ ]
+}

@@ -1,9 +1,8 @@
-streamlit
-pandas
-pandasql
-python-dotenv
-groq
-chromadb
-sentence-transformers
-semantic-router
-streamlit
+streamlit>=1.47,<2
+pandas>=2.3,<3
+python-dotenv>=1.1
+groq>=0.30,<1
+chromadb>=1.0,<2
+sentence-transformers>=5.0,<6
+semantic-router==0.1.10
+pydantic>=2

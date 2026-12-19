@@ -1,0 +1,133 @@
+{
+ "summary": {
+  "model": "qwen/qwen3.8-27b"
+ },
+ "results": [
+  {
+   "id": "mixed-38",
+   "category": "mixed",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true,
+    "facts": true
+   },
+   "seconds": 29.92,
+   "answer": "Here are 3 Puma shoes under \u20b93,000 (77 total matches in the catalogue).\n\n**Return policy:**\n- You can return products within 30 days of delivery.\n- Refunds are processed within 5\u20137 business days after the return is received.\n- If you receive a damaged product, contact support within 48 hours for a replacement or refund.",
+   "steps": [
+    {
+     "tool": "search_products",
+     "arguments": "{\"brand\":\"Puma\",\"limit\":3,\"max_price\":3000}"
+    },
+    {
+     "tool": "search_policies",
+     "arguments": "{\"query\":\"return policy\"}"
+    }
+   ]
+  },
+  {
+   "id": "mixed-39",
+   "category": "mixed",
+   "passed": false,
+   "checks": {
+    "tools": true,
+    "result": false,
+    "facts": false
+   },
+   "seconds": 97.14,
+   "answer": "<tool_call>\n<function=search_products>\n<parameter=brand>\nnull\n</parameter>\n<parameter=limit>\n2.0\n</parameter>\n</function>\n</tool_call>",
+   "steps": [
+    {
+     "tool": "search_products",
+     "arguments": "{\"brand\":null,\"limit\":2}"
+    },
+    {
+     "tool": "search_policies",
+     "arguments": "{\"query\":\"UPI payment\"}"
+    },
+    {
+     "tool": "search_products",
+     "arguments": "{\"brand\":null,\"limit\":2}"
+    },
+    {
+     "tool": "search_products",
+     "arguments": "{\"brand\":null,\"limit\":2}"
+    },
+    {
+     "tool": "search_policies",
+     "arguments": "{\"query\":\"UPI payment\"}"
+    },
+    {
+     "tool": "search_policies",
+     "arguments": "{\"query\":\"Nike\"}"
+    }
+   ]
+  },
+  {
+   "id": "mixed-40",
+   "category": "mixed",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true,
+    "facts": true
+   },
+   "seconds": 30.45,
+   "answer": "Refunds are processed within 5\u20137 business days after the return is received.\n\nI found 171 Campus shoes under \u20b91500 and've shown 3 for you above.",
+   "steps": [
+    {
+     "tool": "search_policies",
+     "arguments": "{\"query\":\"refund processing time\"}"
+    },
+    {
+     "tool": "search_products",
+     "arguments": "{\"brand\":\"Campus\",\"limit\":3,\"max_price\":1500}"
+    }
+   ]
+  },
+  {
+   "id": "mixed-41",
+   "category": "mixed",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true,
+    "facts": true
+   },
+   "seconds": 45.21,
+   "answer": "Here are 2 Adidas shoes (out of 93 matches).\n\nOn HDFC cards: Yes, HDFC credit card users get a 10% discount on select items.",
+   "steps": [
+    {
+     "tool": "search_products",
+     "arguments": "{\"brand\":\"Adidas\",\"limit\":2}"
+    },
+    {
+     "tool": "search_policies",
+     "arguments": "{\"query\":\"HDFC card discount\"}"
+    }
+   ]
+  },
+  {
+   "id": "mixed-42",
+   "category": "mixed",
+   "passed": true,
+   "checks": {
+    "tools": true,
+    "result": true,
+    "facts": true
+   },
+   "seconds": 45.91,
+   "answer": "I found 3 shoes under \u20b9800 for you (out of 203 total matches) \u2014 the product cards are shown below.\n\nTo track your order, use the tracking link sent to your email.",
+   "steps": [
+    {
+     "tool": "search_products",
+     "arguments": "{\"limit\":3,\"max_price\":800}"
+    },
+    {
+     "tool": "search_policies",
+     "arguments": "{\"query\":\"track order\"}"
+    }
+   ]
+  }
+ ]
+}

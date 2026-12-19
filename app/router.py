@@ -2,16 +2,16 @@ from semantic_router import Route
 from semantic_router.routers import SemanticRouter
 from semantic_router.encoders import HuggingFaceEncoder
 
-encoder = HuggingFaceEncoder(
-    model_name="sentence-transformers/all-MiniLM-L6-v2",
-)
+from config import EMBEDDING_MODEL
+
+encoder = HuggingFaceEncoder(name=EMBEDDING_MODEL)
 
 faq = Route(
     name="faq",
     utterances=[
         "Hello?",
         "Hi?",
-        "Howe are you?",
+        "How are you?",
         "Good Morning",
         "What is the return policy of the products?",
         "Do I get discount with the HDFC credit card?",
@@ -156,10 +156,5 @@ sql = Route(
 router = SemanticRouter(
     routes=[faq, sql],
     encoder=encoder,
+    auto_sync="local",
 )
-
-router.sync(sync_mode="local")
-
-if __name__ == "__main__":
-    print(router("Pink Puma shoes in price range 500 to 1000").name)
-    print(router("Do you take cash as a a payment method?").name)

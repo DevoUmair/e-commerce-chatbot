@@ -1,90 +1,42 @@
-import pandas as pd
-from pathlib import Path
+"""FAQ chain: retrieve similar questions from ChromaDB and answer from them."""
+from functools import lru_cache
+
 import chromadb
+import pandas as pd
 from chromadb.utils import embedding_functions
-from groq import Groq
-from dotenv import load_dotenv
-import os
+
+from config import EMBEDDING_MODEL, FAQ_PATH, complete
+
+PROMPT = """Answer the customer's question using only the context below.
+If the context does not contain the answer, say you don't know and suggest contacting customer support.
+Do not make anything up. Reply in a friendly tone, without mentioning the context.
+
+QUESTION: {question}
+
+CONTEXT:
+{context}
+"""
 
 
-faqs_path = Path(__file__).parent / "resources" / "faq_data.csv"
-collection_name_faqs = "faqs"
-dotenv_path = Path(__file__).resolve().parent.parent / ".env"
-
-load_dotenv(dotenv_path)
-
-chroma_client = chromadb.Client()  
-groq_client = Groq()   
-
-
-ef = embedding_functions.SentenceTransformerEmbeddingFunction(
-    model_name="all-MiniLM-L6-v2"
-)
-
-def ingest_faq_data(faqs):
-    if collection_name_faqs not in [c.name for c in chroma_client.list_collections()]:
-        collection = chroma_client.get_or_create_collection(
-            name=collection_name_faqs,
-            embedding_function=ef
-        )
-        df = pd.read_csv(faqs)
-        docs = df['question'].tolist()
-        metadata = [{'answer' : ans} for ans in df['answer'].to_list()]
-        ids = [f"id_{i}" for i in range(len(docs)) ] 
-
-        collection.add(
-            documents=docs,
-            metadatas=metadata,
-            ids = ids
-        )
-        print(f"Collection {collection_name_faqs} created and data ingested.")
-    else:
-        print(f"Collection {collection_name_faqs} already exists.")
-
-def get_relevant_faqs(query):
-    collection = chroma_client.get_collection(name=collection_name_faqs)
-    results = collection.query(
-        query_texts=[query],
-        n_results=2
+@lru_cache(maxsize=1)
+def get_collection():
+    """Build the in-memory FAQ collection on first use."""
+    collection = chromadb.Client().get_or_create_collection(
+        name="faqs",
+        embedding_function=embedding_functions.SentenceTransformerEmbeddingFunction(
+            model_name=EMBEDDING_MODEL
+        ),
     )
-    return results
-
-def faq_chain(query):
-    results= get_relevant_faqs(query)
-    context = ''.join([r.get('answer') for r in results['metadatas'][0]])
-    answer = generate_answer(query, context)
-    return answer
-
-def generate_answer(query , context):
-    prompt = F'''Given the quetion and context below. generate the answer based on the context only.
-    if you don't find the answer in the context, say "I don't know".
-    Do not make things up.
-
-    QUESTION: {query}
-    CONTEXT: {context}
-
-    '''
-
-    chat_completion = groq_client.chat.completions.create(
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-
-            },
-
-        ],
-        model=os.environ['GROQ_MODEL'],
+    faqs = pd.read_csv(FAQ_PATH)
+    collection.upsert(
+        ids=[f"faq_{i}" for i in range(len(faqs))],
+        documents=faqs["question"].tolist(),
+        metadatas=[{"answer": answer} for answer in faqs["answer"]],
     )
-    return chat_completion.choices[0].message.content
+    return collection
 
 
-if __name__ == "__main__":
-    ingest_faq_data(faqs_path)
-    query = "Do you take cash as a a payment method?"
-
-    # results= get_relevant_faqs(query)
-    # print("Context:", ''.join([r.get('answer') for r in results['metadatas'][0]]))
-
-    answer = faq_chain(query)
-    print("Answer:", answer)
+def faq_chain(question: str) -> str:
+    matches = get_collection().query(query_texts=[question], n_results=2)
+    context = "\n".join(match["answer"] for match in matches["metadatas"][0])
+    return complete([{"role": "user", "content": PROMPT.format(question=question, context=context)}])

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopAssist · Shopping agent</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👟</text></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="logo"><span class="mark">S</span><div><strong>ShopAssist</strong><small>Shopping agent</small></div></div>
+    <button id="new-chat" class="new-chat">+ New chat</button>
+
+    <h2>Agent tools</h2>
+    <ul class="tools">
+      <li data-tool="search_products"><span>🔎</span> Search products</li>
+      <li data-tool="count_products"><span>🔢</span> Count products</li>
+      <li data-tool="compare_products"><span>⚖️</span> Compare products</li>
+      <li data-tool="search_policies"><span>📚</span> Search store policies</li>
+    </ul>
+
+    <p class="stats" id="stats"></p>
+    <p class="note">A learning project. Not affiliated with Flipkart.</p>
+  </aside>
+
+  <main>
+    <header>
+      <button id="new-chat-mobile" class="new-chat mobile">+ New chat</button>
+      <span class="status" id="status"><i></i><span>Ready</span></span>
+    </header>
+
+    <section class="scroll" id="scroll">
+      <div class="thread" id="thread">
+        <div class="welcome" id="welcome">
+          <span class="mark big">S</span>
+          <h1>What are you shopping for?</h1>
+          <p>I search the shoe catalogue and store policies, and show you each step I take.</p>
+          <div class="suggestions">
+            <button data-ask="Show 3 Puma shoes under 3000 and tell me the return policy"><b>Shoes + policy</b><span>Puma under ₹3,000 and the return policy</span></button>
+            <button data-ask="Show running shoes under Rs. 1500"><b>Running shoes</b><span>Under ₹1,500</span></button>
+            <button data-ask="Show shoes with more than 70% discount"><b>Big deals</b><span>Over 70% off</span></button>
+            <button data-ask="How can I track my order?"><b>Order help</b><span>How do I track my order?</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <form class="composer" id="form">
+      <textarea id="input" rows="1" maxlength="500" placeholder="Ask about shoes, orders or returns…" aria-label="Message"></textarea>
+      <button id="send" aria-label="Send">↑</button>
+    </form>
+    <p class="hint">Enter to send · Shift+Enter for a new line</p>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

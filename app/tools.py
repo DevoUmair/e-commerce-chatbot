@@ -100,7 +100,12 @@ def search_products(args: SearchProducts) -> tuple[dict, list[dict]]:
     rows = _query(
         f"SELECT * FROM product WHERE {clause} ORDER BY {order} LIMIT ?", params + [args.limit or 6]
     )
-    return {"total_matches": total, "shown": len(rows), "products": [_brief(r) for r in rows[:8]]}, rows
+    result = {"total_matches": total, "shown": len(rows), "products": [_brief(r) for r in rows[:8]]}
+    if rows:
+        # Computed here so the model quotes these figures and does not work them out itself.
+        prices = [r["price"] for r in rows]
+        result["shown_price_range"] = [min(prices), max(prices)]
+    return result, rows
 
 
 def count_products(args: CountProducts) -> tuple[dict, list[dict]]:
@@ -116,6 +121,8 @@ def count_products(args: CountProducts) -> tuple[dict, list[dict]]:
 def compare_products(args: CompareProducts) -> tuple[dict, list[dict]]:
     marks = ",".join("?" * len(args.ids))
     rows = _query(f'SELECT * FROM product WHERE "index" IN ({marks})', list(args.ids))
+    # Keep the requested order, so "the first one" matches the first card.
+    rows.sort(key=lambda row: args.ids.index(row["index"]))
     return {"products": [_brief(r) for r in rows]}, rows
 
 

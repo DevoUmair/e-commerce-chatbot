@@ -1,28 +1,43 @@
 # 👟 ShopAssist: e-commerce chatbot
 
-An agentic RAG proof of concept that answers store-policy questions and searches a catalogue of about 900 shoes. It uses tool calling with gpt-oss on Groq, ChromaDB and Streamlit.
+An agentic RAG proof of concept that answers store-policy questions and searches a catalogue of about 900 shoes. It uses tool calling with gpt-oss on Groq, ChromaDB, FastAPI and a custom HTML, CSS and JavaScript front end.
 
 This is a learning project and is not affiliated with Flipkart.
+
+## Screenshots
+
+**One question, two tools.** The agent searches products and reads the store policy, showing each step.
+
+![Agent using product search and policy search for one question](docs/screenshots/agent-tools.png)
+
+**Follow-ups use the conversation.** "Compare the first two" refers to the shoes already shown.
+
+![Agent comparing two products from the previous answer](docs/screenshots/compare.png)
+
+**Welcome screen**
+
+![ShopAssist welcome screen with suggested questions](docs/screenshots/home.png)
 
 ## Features
 
 - **Tool-calling agent:** the model chooses between product search, product counts, comparison and policy search, and can use several for one question.
 - **Chat memory:** follow-ups such as "only the ones under 1500" use the recent conversation.
 - **Safe tools:** arguments are validated with Pydantic and run as parameterised SQL on a read-only connection.
-- **Guardrails:** at most 5 tool rounds, and an answer that claims results without searching is sent back.
-- **UI:** product cards, catalogue stats, example questions and an optional view of the agent's steps.
+- **Guardrails:** at most 5 tool rounds, and an answer that claims results without searching, or quotes a price the tools never returned, is sent back.
+- **Live agent activity:** each tool call appears as it runs, with its filters and result.
+- **Custom web UI:** product cards, suggested follow-ups and a phone layout, with no build step.
 - **Evaluation:** 57 scored test questions.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    Q[Question + recent chat] --> A[Agent]
+    Q[Browser] <-- streamed events --> API[FastAPI]
+    API --> A[Agent]
     A <--> S[search / count / compare products]
     A <--> P[search store policies]
     S --- DB[(SQLite)]
     P --- V[(ChromaDB)]
-    A --> R[Answer + product cards]
 ```
 
 ## Setup
@@ -39,8 +54,10 @@ copy .env.example .env          # macOS/Linux: cp .env.example .env
 Put your key in `.env`, then run from the project root:
 
 ```bash
-streamlit run app/main.py
+python app/server.py
 ```
+
+Then open http://localhost:8000.
 
 The first start downloads the embedding model, so it takes longer.
 
@@ -78,11 +95,12 @@ A full agent score has not been recorded yet.
 
 ```text
 app/
-  main.py       Streamlit page
+  server.py     API and web server
+  web/          HTML, CSS and JavaScript
   agent.py      Tool-calling loop and memory
   tools.py      Tool definitions and validation
   faq.py        Policy retrieval
-  ui.py         Styles and product cards
+  present.py    Prepares products for the browser
   config.py     Paths, settings and the Groq client
   chatbot.py    Earlier router bot (with router.py and sql.py)
   resources/    FAQ data
